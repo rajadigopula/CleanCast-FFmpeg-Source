@@ -34,7 +34,7 @@ OPUS_TARBALL="opus-1.6.1.tar.gz"
 OPUS_URL="https://downloads.xiph.org/releases/opus/${OPUS_TARBALL}"
 OPUS_SHA256="6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
 
-# --- Patent-status switches --------------------------------------------------------------------
+# --- Codec switches ----------------------------------------------------------------------------
 # AAC: optional, controlled by AAC=1|0; set AAC=0 to strip all AAC components.
 AAC="${AAC:-1}"
 if [[ "${AAC}" != "0" && "${AAC}" != "1" ]]; then
@@ -42,14 +42,14 @@ if [[ "${AAC}" != "0" && "${AAC}" != "1" ]]; then
   exit 1
 fi
 
-# AC-3 / E-AC-3 / MP2: patent status "check" — kept separate so each can be dropped in one line.
+# AC-3 / E-AC-3 / MP2: kept separate so each can be dropped in one line.
 CHECK_ENCODERS="ac3,eac3,mp2"
 CHECK_MUXERS="ac3,eac3,mp2"
 CHECK_DECODERS="ac3,eac3,mp2,mp2float"
 CHECK_DEMUXERS="ac3,eac3"
 CHECK_PARSERS="ac3"
 
-# --- Base royalty-free / expired component lists (from INVENTORY.md) ---------------------------
+# --- Base component lists (see INVENTORY.md) ---------------------------------------------------
 BASE_ENCODERS="pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_s16be,pcm_s24be,flac,alac,wavpack,tta,libmp3lame,libopus,libvorbis"
 BASE_MUXERS="wav,flac,mp3,ipod,opus,mov,mp4,matroska,caf,aiff,w64,ogg,webm,wv,tta,au,pcm_f32le,pcm_s16le"
 BASE_DECODERS="pcm_s16le,pcm_s16be,pcm_s24le,pcm_s24be,pcm_s32le,pcm_s32be,pcm_f32le,pcm_f32be,pcm_f64le,pcm_f64be,pcm_u8,pcm_s8,pcm_alaw,pcm_mulaw,flac,alac,wavpack,tta,mp3,mp3float,opus,vorbis"
