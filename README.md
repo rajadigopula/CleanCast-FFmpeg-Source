@@ -22,8 +22,8 @@ release.
 
 ## Source
 
-The complete corresponding source is attached to the release
-[ffmpeg-audio-n7.1-184-r1](https://github.com/rajadigopula/CleanCast-FFmpeg-Source/releases/tag/ffmpeg-audio-n7.1-184-r1)
+The complete corresponding source for the current build is attached to the release
+[ffmpeg-audio-n7.1-184-r2](https://github.com/rajadigopula/CleanCast-FFmpeg-Source/releases/tag/ffmpeg-audio-n7.1-184-r2)
 as `ffmpeg-n7.1-184-gdc07f98934-win64-lgpl-audio-7.1-sources.tar.gz`. It
 contains:
 
@@ -38,6 +38,14 @@ contains:
 The same release also has the Windows binaries
 (`ffmpeg-n7.1-184-gdc07f98934-win64-lgpl-audio-7.1.zip`), `BUILDINFO.txt` and
 `SHA256SUMS` (SHA-256 checksums of the other three files).
+
+### Earlier releases
+
+- [ffmpeg-audio-n7.1-184-r1](https://github.com/rajadigopula/CleanCast-FFmpeg-Source/releases/tag/ffmpeg-audio-n7.1-184-r1):
+  the earlier build, which also included the AAC encoder, decoder, parser and
+  the ADTS muxer/demuxer. Its source and build script are kept unchanged in
+  that release and at the `ffmpeg-audio-n7.1-184-r1` tag. CleanCast no longer
+  ships this build.
 
 ## How to rebuild
 
@@ -63,8 +71,7 @@ and FFmpeg, and writes to `dist-ffmpeg-audio/`:
 - `BUILDINFO.txt`
 - `SHA256SUMS`
 
-`AAC=0 bash build.sh` builds without the AAC components. See `INVENTORY.md`
-for the list of enabled encoders, decoders, muxers and demuxers.
+See `INVENTORY.md` for the list of enabled encoders, decoders, muxers and demuxers.
 
 ## Replacing the bundled FFmpeg
 

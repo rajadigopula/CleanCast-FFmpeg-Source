@@ -35,13 +35,6 @@ OPUS_URL="https://downloads.xiph.org/releases/opus/${OPUS_TARBALL}"
 OPUS_SHA256="6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
 
 # --- Codec switches ----------------------------------------------------------------------------
-# AAC: optional, controlled by AAC=1|0; set AAC=0 to strip all AAC components.
-AAC="${AAC:-1}"
-if [[ "${AAC}" != "0" && "${AAC}" != "1" ]]; then
-  echo "ERROR: AAC must be 0 or 1 (got '${AAC}')" >&2
-  exit 1
-fi
-
 # AC-3 / E-AC-3 / MP2: kept separate so each can be dropped in one line.
 CHECK_ENCODERS="ac3,eac3,mp2"
 CHECK_MUXERS="ac3,eac3,mp2"
@@ -69,14 +62,6 @@ if [[ -n "${CHECK_MUXERS}" ]]; then MUXERS="${MUXERS},${CHECK_MUXERS}"; fi
 if [[ -n "${CHECK_DECODERS}" ]]; then DECODERS="${DECODERS},${CHECK_DECODERS}"; fi
 if [[ -n "${CHECK_DEMUXERS}" ]]; then DEMUXERS="${DEMUXERS},${CHECK_DEMUXERS}"; fi
 if [[ -n "${CHECK_PARSERS}" ]]; then PARSERS="${PARSERS},${CHECK_PARSERS}"; fi
-
-if [[ "${AAC}" == "1" ]]; then
-  ENCODERS="${ENCODERS},aac"
-  MUXERS="${MUXERS},adts"
-  DECODERS="${DECODERS},aac"
-  DEMUXERS="${DEMUXERS},aac"
-  PARSERS="${PARSERS},aac"
-fi
 
 # --- Toolchain & deterministic environment -----------------------------------------------------
 HOST="x86_64-w64-mingw32"
@@ -313,7 +298,6 @@ FFmpeg commit:    ${FFMPEG_COMMIT}
 Target host:      ${HOST}
 Compiler:         ${COMPILER_VERSION}
 SOURCE_DATE_EPOCH:${SOURCE_DATE_EPOCH}
-AAC enabled:      ${AAC}
 
 FFmpeg configuration:
 ${CONFIG_LINE}
